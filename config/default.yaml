@@ -1,0 +1,53 @@
+# mujoco_il_pipeline 默认配置
+# 所有可调参数集中在此，代码不硬编码
+
+env:
+  scene_xml: "SO101/SO101/so101_new_calib.xml"   # 相对于 LEROBOT_ENV_ROOT
+  camera:
+    height: 240
+    width: 320
+    pos: [1.2, -0.8, 0.9]      # 相机位置
+    quat: [0.65, 0.3, 0.3, 0.65]  # 相机姿态(侧俯视)
+  task:
+    target_radius_range: [0.20, 0.35]  # 目标距离范围(m)
+    target_height_range: [0.10, 0.35]  # 目标高度范围(m)
+    success_threshold: 0.04            # 末端到目标距离阈值(m)
+    max_steps: 80                      # 单 episode 最大步数
+  control:
+    n_substeps: 8               # 每个 action 推进多少物理步(PD 收敛)
+    action_smoothing: 0.3      # 动作指数平滑系数(0=不平滑,越小越响应)
+
+obs:
+  image_size: [96, 96]         # 预处理后图像尺寸 (H, W)
+  use_edge: true               # 是否拼接 Canny 边缘特征
+  normalize: true              # 是否归一化到 [0,1]
+  use_hsv: false               # 是否转 HSV(对光照鲁棒)
+
+dataset:
+  root: "data/dataset"         # 数据集根目录(相对项目根)
+  image_subdir: "images"       # 图像子目录
+  episode_prefix: "episode_"
+
+teleop:
+  n_episodes: 12               # 采集 episode 数
+  expert_type: "pd"            # 专家类型: pd(比例微分) / ik(逆运动学)
+  pd:
+    kp: 15.0                   # 末端位置比例增益(越大越激进)
+    kv: 1.5                    # 关节位置更新增益
+    tau_max: 4.0               # 关节速度限幅
+
+policy:
+  type: "bc_mlp"               # bc_mlp / act_stub / diffusion_stub
+  bc_mlp:
+    hidden_dims: [128, 128]    # 隐藏层维度
+    lr: 0.001
+    epochs: 200
+    batch_size: 64
+    obs_dim: 12                # 6 关节角 + 6 目标位置(简化视觉特征)
+    action_dim: 6
+  weights_path: "data/policy_weights.npz"
+
+rollout:
+  n_eval_episodes: 8
+  render: true
+  video_path: "data/eval_rollout.mp4"

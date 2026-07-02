@@ -1,0 +1,29 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# 数据文件(镜像中不含数据,运行时挂载)
+data/dataset/
+data/images/
+data/*.mp4
+data/*.png
+data/*.npz
+
+# IDE / 系统
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# 文档构建产物
+docs/*.html

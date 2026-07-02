@@ -1,0 +1,28 @@
+{
+  "schema": [
+    "frame_index",
+    "episode_index",
+    "timestamp",
+    "observation.state",
+    "observation.ee_pos",
+    "observation.target_pos",
+    "observation.image_path",
+    "action",
+    "reward",
+    "done"
+  ],
+  "n_episodes": 3,
+  "episode_indices": [
+    0,
+    1,
+    2
+  ],
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ]
+}
